@@ -33,5 +33,5 @@ build/
 .vscode/
 
 data/
-/data
+**/data/mongo/
 .idea/
