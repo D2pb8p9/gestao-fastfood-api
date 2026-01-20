@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # Banco SQL para Clientes e Produtos (Cardápio)
   postgres-db:
-    image: postgres:latest
+    image: postgres:16
     container_name: postgres-fastfood
     environment:
       POSTGRES_DB: fastfood_db
@@ -12,7 +12,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
 
   # Banco NoSQL para Pedidos (Documentos JSON)
   mongodb:
@@ -23,8 +23,12 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ./data/mongo:/data/db
+      - mongodb_data:/data/db
 
 networks:
   fastfood-network:
     driver: bridge
+
+volumes:
+  pgdata:
+  mongodb_data:
